@@ -21,3 +21,7 @@ C19,"EHP 球构造射影方向严格常数 0.5951888451",PROVED,"代码/ehp_asym
 C20,"立方体射影方向严格常数 0.5886668703",PROVED,"报告/球面常数_研究日志.md 阶段 1C","统一本原格点误差引理封口"
 C21,"球面与射影归一化极限存在性",OPEN,"代码/sphere_upper_bound.py limit_existence","直接路线反例；无几何刚性证明"
 C22,"奇数维最优二阶项常数 c(d)",OPEN,"报告/四维及以上单位距离_深度研究报告.md §4.2","球面常数未定；d=5 另有自由半径"
+C23,"BK 强制 alpha>=(400/687)beta^3/rho^2 (rho=r/m)",PROVED_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.1; 代码/alpha_bk_barrier.py","有限式 (12.1) 精确有理数；L=16 下界 0.122183 < 实测 0.790789"
+C24,"近极值处 alpha<=1-eps 可证明（原路线 A.1）",REFUTED_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.2","beta->beta_max 时 BK 强制 alpha->1；EHP alpha L=20=0.8246 递增趋 1"
+C25,"若 rho=r/m<=1-c 则 beta<=beta_max*(1-c)^(2/3)",PROVED_CONDITIONAL_ON_RHO,"报告/球面常数_研究日志.md 阶段 12.3","alpha<=1 与 (12.2) 反解；EHP rho=1 不给出改进"
+C26,"排除联合极限 (beta->beta_max, alpha->1) 的联合稳定性",OPEN_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.4","新的主瓶颈；EHP 仅证明 alpha->1 可实现（beta=0.595）"
