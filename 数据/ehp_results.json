@@ -1,0 +1,83 @@
+[
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 4,
+    "m": 289,
+    "unit_distances": 1326,
+    "ratio_pairs_over_m_4_3": 0.69398,
+    "seconds": 0.0
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 6,
+    "m": 865,
+    "unit_distances": 5502,
+    "ratio_pairs_over_m_4_3": 0.66757,
+    "seconds": 0.01
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 8,
+    "m": 2017,
+    "unit_distances": 16458,
+    "ratio_pairs_over_m_4_3": 0.64581,
+    "seconds": 0.02
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 10,
+    "m": 3745,
+    "unit_distances": 37038,
+    "ratio_pairs_over_m_4_3": 0.63686,
+    "seconds": 0.06
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 12,
+    "m": 6337,
+    "unit_distances": 73626,
+    "ratio_pairs_over_m_4_3": 0.62785,
+    "seconds": 0.16
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 14,
+    "m": 10081,
+    "unit_distances": 135882,
+    "ratio_pairs_over_m_4_3": 0.62396,
+    "seconds": 0.29
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 16,
+    "m": 14689,
+    "unit_distances": 222474,
+    "ratio_pairs_over_m_4_3": 0.61843,
+    "seconds": 0.61
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 18,
+    "m": 20737,
+    "unit_distances": 350382,
+    "ratio_pairs_over_m_4_3": 0.61501,
+    "seconds": 1.23
+  },
+  {
+    "shape": "cube",
+    "version": "projective_directions_modulo_antipodes",
+    "L": 20,
+    "m": 28513,
+    "unit_distances": 534558,
+    "ratio_pairs_over_m_4_3": 0.61367,
+    "seconds": 2.32
+  }
+]
