@@ -28,3 +28,6 @@ C26,"排除联合极限 (beta->beta_max, alpha->1) 的联合稳定性",OPEN_STAG
 C27,"(10.1) 显式仿射参数 t_p(s)=(h·p)(a·b-|a|^2)/det(a,b)",PROVED_STAGE_13,"代码/affine_crossing_criterion.py","ball/cube L=4,6 与 drawing_crossing_count 逐对一致"
 C28,"任何 alpha 上界与 BK 的组合都不能把 beta 改进到 beta_max 以下",PROVED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.3","alpha>= (beta/beta_max)^3 与所需 alpha<=(B/beta_max)^3 在阈值处恰好相反"
 C29,"alpha≈1 推出点集近似 EHP 型",UNSUBSTANTIATED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.2","球/立方体/各向异性盒 alpha 均趋 1，beta 不同；需要 ST 锐常数稳定性"
+C30,"概率抽样 crossing lemma 常数通式 c=4A^3/(27B^2), 最优阈值 t*=3B/(2A)",PROVED_STAGE_14,"代码/crossing_constant_barrier.py","精确复现 BK 的 6.77 与 1/27.48；planar/BK 多组断言通过"
+C31,"improved crossing lemma 路线循环: beta<=0.6 需 c>=125/432=0.28935 超通用上界 1/8 与 0.09",PROVED_STAGE_14,"报告/球面常数_研究日志.md 阶段 14.3-14.4","c<=1/8 强制 beta>=0.794；共线结构不被 cr(G) 最小绘图继承"
+C32,"纯路径共线结构不足以给出任何正 crossing 常数 (森林反例)",PROVED_STAGE_14,"报告/球面常数_研究日志.md 阶段 14.2","r=5,k=20: m=100 E=95 K=10 但 cr(G)=0"
