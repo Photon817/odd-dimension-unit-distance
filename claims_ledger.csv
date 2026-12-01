@@ -25,3 +25,6 @@ C23,"BK 强制 alpha>=(400/687)beta^3/rho^2 (rho=r/m)",PROVED_STAGE_12,"报告/�
 C24,"近极值处 alpha<=1-eps 可证明（原路线 A.1）",REFUTED_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.2","beta->beta_max 时 BK 强制 alpha->1；EHP alpha L=20=0.8246 递增趋 1"
 C25,"若 rho=r/m<=1-c 则 beta<=beta_max*(1-c)^(2/3)",PROVED_CONDITIONAL_ON_RHO,"报告/球面常数_研究日志.md 阶段 12.3","alpha<=1 与 (12.2) 反解；EHP rho=1 不给出改进"
 C26,"排除联合极限 (beta->beta_max, alpha->1) 的联合稳定性",OPEN_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.4","新的主瓶颈；EHP 仅证明 alpha->1 可实现（beta=0.595）"
+C27,"(10.1) 显式仿射参数 t_p(s)=(h·p)(a·b-|a|^2)/det(a,b)",PROVED_STAGE_13,"代码/affine_crossing_criterion.py","ball/cube L=4,6 与 drawing_crossing_count 逐对一致"
+C28,"任何 alpha 上界与 BK 的组合都不能把 beta 改进到 beta_max 以下",PROVED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.3","alpha>= (beta/beta_max)^3 与所需 alpha<=(B/beta_max)^3 在阈值处恰好相反"
+C29,"alpha≈1 推出点集近似 EHP 型",UNSUBSTANTIATED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.2","球/立方体/各向异性盒 alpha 均趋 1，beta 不同；需要 ST 锐常数稳定性"
