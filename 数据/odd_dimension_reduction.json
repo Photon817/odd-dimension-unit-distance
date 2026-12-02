@@ -107,7 +107,7 @@
         "leading_coefficient": 0.25,
         "c1_explicit_lower_bound": 0.37494547729730887,
         "c1_explicit_lower_bound_cube_shape": 0.3708368906293053,
-        "c2_from_sphere_upper": 1.7049259414015656
+        "c2_from_sphere_upper": 0.7544183640755393
       },
       {
         "d": 7,
@@ -115,7 +115,7 @@
         "leading_coefficient": 0.3333333333333333,
         "c1_explicit_lower_bound": 0.21836336287210437,
         "c1_explicit_lower_bound_cube_shape": 0.21597057550487508,
-        "c2_from_sphere_upper": 0.9929266641537012
+        "c2_from_sphere_upper": 0.4393634300631387
       },
       {
         "d": 9,
@@ -123,7 +123,7 @@
         "leading_coefficient": 0.375,
         "c1_explicit_lower_bound": 0.1487972112731167,
         "c1_explicit_lower_bound_cube_shape": 0.14716671757339386,
-        "c2_from_sphere_upper": 0.6766003082271795
+        "c2_from_sphere_upper": 0.29939112618940983
       },
       {
         "d": 11,
@@ -131,7 +131,7 @@
         "leading_coefficient": 0.4,
         "c1_explicit_lower_bound": 0.1105048758908832,
         "c1_explicit_lower_bound_cube_shape": 0.10929398287489768,
-        "c2_from_sphere_upper": 0.5024800696777986
+        "c2_from_sphere_upper": 0.22234408131256306
       },
       {
         "d": 13,
@@ -139,7 +139,7 @@
         "leading_coefficient": 0.4166666666666667,
         "c1_explicit_lower_bound": 0.08665755798362304,
         "c1_explicit_lower_bound_cube_shape": 0.08570797968765405,
-        "c2_from_sphere_upper": 0.3940432078012151
+        "c2_from_sphere_upper": 0.17436149276964572
       },
       {
         "d": 15,
@@ -147,7 +147,7 @@
         "leading_coefficient": 0.42857142857142855,
         "c1_explicit_lower_bound": 0.07055764228876284,
         "c1_explicit_lower_bound_cube_shape": 0.06978448404046769,
-        "c2_from_sphere_upper": 0.32083479328610987
+        "c2_from_sphere_upper": 0.14196725735221344
       }
     ]
   },

@@ -9,9 +9,12 @@
 加上 O(n^(1/3)) 稳定增量仍不够。因此两个归一化极限的存在性仍为
 OPEN。射影版本的显式上界为 (687/400)^(1/3)。阶段 7 曾声称由
 单/双方向分解与无 C4 交叉边界得到球面上界 (687/100)^(1/3)；
-阶段 11 自查发现该推导漏掉 m^(1/6) 标度因子，已撤回其 PROVED 状态。
-当前可证的球面 limsup 上界是较弱但正确的
-(2^(2/3)+2)*(687/400)^(1/3)=4.2961441641...；粗略乘 4 界 4.7903 仅作对照。
+阶段 11 自查发现该推导漏掉 m^(1/6) 标度因子，撤回了该证明。
+**阶段 18 用半集平均引理（取 T 的 floor(b/2) 子集，a+floor(b/2)=floor(m/2)）
+重新证明了同一数值：limsup f_S2/m^(4/3) = 2^(2/3) limsup f_RP2/r^(4/3)
+<= (687/100)^(1/3) = 1.9010151546...**（见 stage18_sphere_bound()）。
+阶段 11 的弱界 (2^(2/3)+2)*(687/400)^(1/3)=4.2961441641... 已被取代；
+粗略乘 4 界 4.7903 仅作历史对照。
 
 最佳射影上界引用 Büngener–Kaufmann (2024) 的显式 crossing lemma：
     简单图 e > 6.77n  =>  cr(G) > 25e^3 / (687n^2)。
@@ -284,6 +287,37 @@ def corrected_sphere_bound(digits=20):
                 digits=digits,
             ),
         },
+    }
+
+
+def stage18_sphere_bound(digits=20):
+    """阶段 18：limsup f_S2/m^(4/3) <= (687/100)^(1/3) = 2^(2/3)*(687/400)^(1/3)。
+
+    证明（半集平均）：取 T 的 u=floor(b/2) 子集 T'，则 a+u=floor(m/2)，且
+        A+(u/b)B+theta*C <= F(floor(m/2)),  theta=u(u-1)/(b(b-1)) <= 1/4;
+        u(S)=4A+2B+C = 4[...]+(2-4u/b)B+(1-4theta)C = 4[...]+O((B+C)/b).
+    故 u(S)<=4F(floor(m/2))+o(m^(4/3))；b 有界时用 LP 界 u<=2F(r)+2F(a)。
+    参见 报告/阶段18_常数清账_证明与边界.md 定理 C。
+    """
+    scale = 10 ** 18
+    lower, upper = rational_power_bounds(Fraction(687, 100), 1, 3, scale)
+    return {
+        "status": "PROVED_STAGE_18",
+        "statement": (
+            "limsup_m f_S2(m)/m^(4/3) = 2^(2/3) limsup_r f_RP2(r)/r^(4/3) "
+            "<= (687/100)^(1/3) = 1.9010151546..."
+        ),
+        "bound_lower": fraction_decimal(lower, digits=digits),
+        "bound_upper": fraction_decimal(upper, digits=digits),
+        "proof": (
+            "half-subset averaging: u=floor(b/2), a+u=floor(m/2), "
+            "A+(u/b)B+theta*C <= F(floor(m/2)); "
+            "4A+2B+C = 4[...] + (2-4u/b)B + (1-4theta)C, error O((B+C)/b)"
+        ),
+        "supersedes": (
+            "corrected_sphere_bound (stage 11): "
+            "(2^(2/3)+2)*(687/400)^(1/3)=4.2961..."
+        ),
     }
 
 
@@ -758,6 +792,7 @@ def build_certificate(digits=60):
         "projective_forbidden_structure_self_test": projective_forbidden_structure_self_test(),
         "weighted_sphere_relaxation_self_test": weighted_relaxation,
         "rotation_certificates": rotation_self_test(),
+        "stage18_sphere_bound": stage18_sphere_bound(digits=digits),
         "stage11_corrected_sphere_bound": corrected_sphere_bound(digits=digits),
         "stage11_cross_term_scaling_witness": cross_term_scaling_witness(),
     }
@@ -779,11 +814,11 @@ def main():
         print("  归一化极限存在性：OPEN（超可加 + 多项式上界，甚至加稳定增量，均不足以推出收敛）")
         print("  射影版本：limsup f_RP2(r)/r^(4/3) <= (687/400)^(1/3)")
         print(f"    严格区间: [{payload['bound_interval']['lower']}, {payload['bound_interval']['upper']}]")
-        corrected = payload['stage11_corrected_sphere_bound']
-        print("  球面版本（阶段 11 修正）：limsup f_S2(m)/m^(4/3)")
-        print("    <= (2^(2/3)+2)*(687/400)^(1/3) = 4.2961441641...")
-        print(f"    严格区间上界: {corrected['bound_upper']}")
-        print("    阶段 7 的 1.9010 与 limsup 恒等式已撤回（漏 m^(1/6) 标度因子）")
+        stage18 = payload['stage18_sphere_bound']
+        print("  球面版本（阶段 18，半集平均）：limsup f_S2(m)/m^(4/3)")
+        print("    = 2^(2/3) limsup f_RP2/r^(4/3) <= (687/100)^(1/3) = 1.9010151546...")
+        print(f"    严格区间: [{stage18['bound_lower']}, {stage18['bound_upper']}]")
+        print("    阶段 11 的 4.2961 弱界已被取代；阶段 7 的数值正确、其原证明（D-T 交叉项）被撤回")
         ackerman = payload['ackerman_baseline']['bound_interval']
         print(
             "Ackerman 射影基线: limsup_r f_RP2(r)/r^(4/3) <= (29/16)^(1/3), "
@@ -791,7 +826,7 @@ def main():
         )
         print("射影有限界: f_RP2(r) <= 2 r^(4/3) (r >= 8)")
         print("射影加强有限界: f_RP2(r) <= ((687/50)^(1/3)+1/4)/2 r^(4/3) (r >= 64)")
-        print("球面有限界: f_S2(m) <= 8 m^(4/3) (m >= 8)，其余有限改进随阶段 7 撤回")
+        print("球面有限界: f_S2(m) <= 4 m^(4/3)+O(1)（阶段 18；旧的 8 m^(4/3) 仍成立但更弱）")
         print(
             "射影加强有限界系数严格上界: "
             f"{payload['theorem']['finite_bound_coefficient_interval']['upper']}"

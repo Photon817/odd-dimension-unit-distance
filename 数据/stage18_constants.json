@@ -1,0 +1,330 @@
+{
+  "A_half_subset": {
+    "identity_u": "u(S)=4A+2B+C",
+    "averaging": "A+(u/b)B+theta*C <= F(floor(m/2)), u=floor(b/2)",
+    "decomposition": "u(S)=4[A+(u/b)B+theta*C]+(2-4u/b)B+(1-4theta)C",
+    "theta_bound": "theta<=1/4",
+    "key_identity": "a+floor(b/2)=floor(m/2)",
+    "checks": [
+      {
+        "b": 2,
+        "u": 1,
+        "theta": 0.0,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 3,
+        "u": 1,
+        "theta": 0.0,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 4,
+        "u": 2,
+        "theta": 0.16666666666666666,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 5,
+        "u": 2,
+        "theta": 0.1,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 10,
+        "u": 5,
+        "theta": 0.2222222222222222,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 101,
+        "u": 50,
+        "theta": 0.24257425742574257,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      },
+      {
+        "b": 1000,
+        "u": 500,
+        "theta": 0.24974974974974976,
+        "theta_le_quarter": true,
+        "a_plus_u_equals_floor_half_m": "a+floor(b/2)=floor((2a+b)/2)"
+      }
+    ]
+  },
+  "A_numeric": {
+    "L": 5,
+    "r_directions": 288,
+    "orthogonal_pairs": 780,
+    "trials": 200,
+    "all_ok": true,
+    "sample": [
+      {
+        "a": 28,
+        "b": 260,
+        "m": 316,
+        "u": 130,
+        "a_plus_u": 158,
+        "floor_half_m": 158,
+        "identity_ok": true,
+        "a_plus_u_ok": true,
+        "theta": 0.24903474903474904,
+        "A": 14,
+        "B": 125,
+        "C": 641
+      },
+      {
+        "a": 58,
+        "b": 230,
+        "m": 346,
+        "u": 115,
+        "a_plus_u": 173,
+        "floor_half_m": 173,
+        "identity_ok": true,
+        "a_plus_u_ok": true,
+        "theta": 0.24890829694323144,
+        "A": 30,
+        "B": 249,
+        "C": 501
+      },
+      {
+        "a": 87,
+        "b": 201,
+        "m": 375,
+        "u": 100,
+        "a_plus_u": 187,
+        "floor_half_m": 187,
+        "identity_ok": true,
+        "a_plus_u_ok": true,
+        "theta": 0.2462686567164179,
+        "A": 74,
+        "B": 340,
+        "C": 366
+      },
+      {
+        "a": 116,
+        "b": 172,
+        "m": 404,
+        "u": 86,
+        "a_plus_u": 202,
+        "floor_half_m": 202,
+        "identity_ok": true,
+        "a_plus_u_ok": true,
+        "theta": 0.24853801169590642,
+        "A": 140,
+        "B": 367,
+        "C": 273
+      }
+    ]
+  },
+  "B_sphere_bound": {
+    "statement": "limsup_m f_S2(m)/m^(4/3) <= 2^(2/3)*(687/400)^(1/3) = (687/100)^(1/3)",
+    "lower": "475253788663013119698453826771576853155353/250000000000000000000000000000000000000000",
+    "upper": "1901015154652052478793815307086307412621413/1000000000000000000000000000000000000000000",
+    "lower_value": 1.9010151546520524,
+    "upper_value": 1.9010151546520524,
+    "value": 1.9010151546520524,
+    "old_stage11_value": 4.296144164167331,
+    "improvement_factor": 2.2599210498948734,
+    "stage7_status": "stage 7 stated this value but its proof (no-C4 cross-term bound B<=b*sqrt(a)+a) was flawed and retracted in stage 11; stage 18 proves the SAME value by half-subset averaging, without that step."
+  },
+  "C_equivalence": {
+    "upper": "limsup_m f_S2(m)/m^(4/3) <= 2^(2/3) limsup_r f_RP2(r)/r^(4/3)",
+    "lower": "f_S2(2r)>=4 f_RP2(r) ⇒ limsup_m f_S2/m^(4/3) >= 2^(2/3) limsup_r f_RP2/r^(4/3)",
+    "equality": "limsup_m f_S2(m)/m^(4/3) = 2^(2/3) limsup_r f_RP2(r)/r^(4/3)",
+    "limit_transfer": "if the projective normalized limit exists = c_RP2, then the sphere normalized limit exists = 2^(2/3) c_RP2",
+    "numeric_interval_projective": [
+      0.5951888451,
+      1.1975645047576393
+    ],
+    "numeric_interval_sphere": [
+      0.9448033988195195,
+      1.9010151546520524
+    ]
+  },
+  "D_lp_remark": {
+    "inequality": "u(S)=2(A+B+C)+2A-C <= 2F(r)+2F(a)",
+    "consequence": "limsup <= 2C* = (687/50)^(1/3) = 2.3951290095152786...",
+    "role": "used for bounded b; superseded by the half-subset bound for b→∞"
+  },
+  "G_partition": {
+    "formula": "U(m)=t_p(n)-(p/(2(p-1)))(m-n/p)^2+f(m)+O(n); m*=n/p+(4(p-1)c/(3p))(n/p)^(1/3)+O(1); u_d(n)>=t_p(n)+c n^(4/3)/p^(4/3)-O(n^(2/3))",
+    "rows": [
+      {
+        "d": 7,
+        "p": 3,
+        "delta_n_cuberoot": 0.8500000000003258,
+        "delta_prediction_over_n_cuberoot": 0.8398252433951284,
+        "ratio_excess_predicted": 1.0001164503116327
+      },
+      {
+        "d": 9,
+        "p": 4,
+        "delta_n_cuberoot": 0.9499999999998263,
+        "delta_prediction_over_n_cuberoot": 0.9448033988195195,
+        "ratio_excess_predicted": 1.0001587249524029
+      },
+      {
+        "d": 11,
+        "p": 5,
+        "delta_n_cuberoot": 1.0000000000001477,
+        "delta_prediction_over_n_cuberoot": 1.0077902920741542,
+        "ratio_excess_predicted": 1.0001964603747728
+      }
+    ],
+    "status": "PROVED (construction side) + VERIFIED"
+  },
+  "H_erdos_pach": [
+    {
+      "d": 5,
+      "p": 2,
+      "leading": 0.25,
+      "c1_lower": 0.37494547729730887,
+      "c2_upper": 0.7544183640755394,
+      "note": "d=5 的半径自由，c1/c2 的球面块应替换为 g(m)（任意半径），表中 d=5 行仅为形式对照"
+    },
+    {
+      "d": 7,
+      "p": 3,
+      "leading": 0.3333333333333333,
+      "c1_lower": 0.21836336287210434,
+      "c2_upper": 0.43936343006313866,
+      "note": ""
+    },
+    {
+      "d": 9,
+      "p": 4,
+      "leading": 0.375,
+      "c1_lower": 0.1487972112731167,
+      "c2_upper": 0.29939112618940983,
+      "note": ""
+    },
+    {
+      "d": 11,
+      "p": 5,
+      "leading": 0.4,
+      "c1_lower": 0.1105048758908832,
+      "c2_upper": 0.22234408131256306,
+      "note": ""
+    },
+    {
+      "d": 13,
+      "p": 6,
+      "leading": 0.4166666666666667,
+      "c1_lower": 0.08665755798362303,
+      "c2_upper": 0.1743614927696457,
+      "note": ""
+    },
+    {
+      "d": 15,
+      "p": 7,
+      "leading": 0.42857142857142855,
+      "c1_lower": 0.07055764228876282,
+      "c2_upper": 0.14196725735221344,
+      "note": ""
+    }
+  ],
+  "I_finite_bound": {
+    "asymptotic": "f_S2(m) <= 2^(5/3) m^(4/3) + O(m^(1/3)) = 3.1748... m^(4/3)",
+    "coefficient": 3.174802103936399,
+    "universal_clean": "f_S2(m) <= 4 m^(4/3) + O(1)  (LP bound, all b)",
+    "old_bound": "8 m^(4/3)",
+    "derivation": "half-subset: f_S2(m)<=4F(floor(m/2))+o; F(t)<=2t^(4/3) ⇒ 8(m/2)^(4/3)=2^(5/3)m^(4/3)"
+  },
+  "J_crossing": {
+    "rows": [
+      {
+        "name": "dense universal ceiling (K_n)",
+        "c": 0.125,
+        "c_exact": "1/8",
+        "range": "e=Θ(n^2)"
+      },
+      {
+        "name": "midrange universal ceiling 8/(9π^2)",
+        "c": 0.09006327434874468,
+        "c_exact": "8/(9*pi^2)",
+        "range": "n≪e≪n^2"
+      },
+      {
+        "name": "BK 2024 lower bound 25/687",
+        "c": 0.036390101892285295,
+        "c_exact": "25/687",
+        "range": "all simple graphs, e>6.77n"
+      },
+      {
+        "name": "bipartite class lower bound 16/289",
+        "c": 0.05536332179930796,
+        "c_exact": "16/289",
+        "range": "bipartite graphs"
+      },
+      {
+        "name": "target for β≤0.6",
+        "c": 0.28935185185185186,
+        "c_exact": "125/432",
+        "range": "needed class constant"
+      }
+    ],
+    "note": "stage 3's graph has E=2u-r=Θ(m^{4/3}); the relevant universal ceiling is the midrange 8/(9π^2)=0.0901, not the dense 1/8. The target 0.289 exceeds both.",
+    "class_constant_status": "C_B>8/(9π^2) (a fortiori >1/8) remains OPEN; it is a special case of CRSW 2018 Question 3. The universal ceilings do not refute it."
+  },
+  "K_d5_gram": {
+    "rows": [
+      {
+        "k": 1,
+        "clique_size": 2,
+        "psd_threshold_c": -1.0,
+        "radius_threshold": 0.5,
+        "rank_possible_in_R3": true
+      },
+      {
+        "k": 2,
+        "clique_size": 3,
+        "psd_threshold_c": -0.5,
+        "radius_threshold": 0.5773502691896257,
+        "rank_possible_in_R3": true
+      },
+      {
+        "k": 3,
+        "clique_size": 4,
+        "psd_threshold_c": -0.3333333333333333,
+        "radius_threshold": 0.6123724356957945,
+        "rank_possible_in_R3": false
+      }
+    ],
+    "feasible_radius_interval": [
+      0.5773502691896258,
+      1.0
+    ],
+    "matching_theorem": "r<1/sqrt3 ⇒ u_r(m)<=floor(m/2)",
+    "note": "k≥3 的 PSD 阈值低于 R³ 的秩障碍；球面单位距离图恒 K4-free，故无额外收益。"
+  },
+  "L_limit_boundary": {
+    "counterexample_1": {
+      "sequence": "a_n=max_k floor(m_k^(4/3))floor(n/m_k), m_k=2^(2^k)",
+      "verified_O_n_4_3": true,
+      "liminf": 0.0,
+      "limsup": 1.0,
+      "rows": [
+        {
+          "n": 1000,
+          "a_n_over_n_4_3": 0.48750000000000027
+        },
+        {
+          "n": 10000,
+          "a_n_over_n_4_3": 0.2941606923302101
+        },
+        {
+          "n": 100000,
+          "a_n_over_n_4_3": 0.56925442875633
+        }
+      ]
+    },
+    "counterexample_2": "n^(4/3)(2+0.01 sin log n): superadditive up to lower order, increments O(n^(1/3)), no limit",
+    "conclusion": "superadditivity + polynomial bound + O(n^(1/3)) increments are insufficient; the normalized limit's existence is a genuine OPEN problem"
+  }
+}

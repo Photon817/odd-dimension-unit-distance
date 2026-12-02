@@ -1,41 +1,49 @@
 ﻿claim_id,statement,status,evidence_path,verification_method
-C01,"d>=4 首项 f_d(n)=((p-1)/(2p))n^2+o(n^2), p=floor(d/2)",PROVED,"报告/四维及以上单位距离_深度研究报告.md §1-2","Lenz 构造 + Erdős-Stone；文献核对"
-C02,"d=4 对所有 n>=5 的精确公式",PROVED,"报告/四维及以上单位距离_深度研究报告.md §2.2","Brass 1997 + van Wamelen 2000"
-C03,"偶数 d>=6 精确公式且极值集为 Lenz 构型（大 n）",PROVED,"报告/四维及以上单位距离_深度研究报告.md §2.2","Swanepoel arXiv:0707.0213（联网核对）"
-C04,"奇数 d>=5 存在 c1,c2>0 使二阶项为 Theta(n^(4/3))",PROVED,"报告/四维及以上单位距离_深度研究报告.md §2.3","Erdos-Pach 1990；erdosproblems 1085 核对"
-C05,"limsup_r f_RP2(r)/r^(4/3) <= (687/400)^(1/3)=1.1975645",PROVED,"代码/sphere_upper_bound.py","BK2024 crossing lemma + 极线路径图 + cr<=C(r,2)；有理区间证书"
-C06,"liminf_m f_S2(m)/m^(4/3) >= 0.9448033988（对径倍增 EHP 球）",PROVED,"代码/ehp_asymptotic.py; 数据/ehp_ball_results.json","精确整数计数 + 渐近积分"
-C07,"球面 limsup = 2^(2/3)*射影 limsup <= (687/100)^(1/3)=1.9010152",RETRACTED_STAGE_11,"报告/球面常数_研究日志.md 阶段 11.1","阶段 7 交叉项漏 m^(1/6)；解析 Phi 证书不覆盖几何过渡"
-C08,"球面 limsup <= (2^(2/3)+2)*(687/400)^(1/3)=4.2961441642",PROVED_STAGE_11,"代码/sphere_upper_bound.py corrected_sphere_bound()","g(x)=4x^(4/3)+(1-2x)^(4/3)+2 凸，端点最大值；只用全局射影上界"
-C09,"射影归一化极限存在推出球面归一化极限存在",OPEN_AFTER_STAGE_11,"报告/球面常数_研究日志.md 阶段 11.1","依赖已撤回的 limsup 恒等式；仅 liminf 关系保留"
-C10,"超可加 + O(n^p) 上界推出归一化收敛",REFUTED,"报告/球面常数_研究日志.md 阶段 5.3","显式整数反例 a_n=max_k floor(m_k^p)floor(n/m_k)"
-C11,"再加 O(n^(1/3)) 稳定增量推出归一化收敛",REFUTED,"报告/球面常数_研究日志.md 阶段 6.2","缓慢振荡反例 n^(4/3)(2+0.01 sin log n)"
-C12,"Class A/B 路径图无 C4",REFUTED,"代码/stage6_certificates.py","六方向最小反例 + 球 L=4 精确计数 1275"
-C13,"Class A 无有限禁子图/有限禁 minor，禁图路线关闭",PROVED,"报告/球面常数_研究日志.md 阶段 8","任意有限图嵌入 + 高密度拼接定理"
-C14,"二分 C4-free 图 cr(B)>=16e^3/(243n^2)",PROVED,"代码/stage6_certificates.py","两侧非对称抽样 + 精确有理常数"
-C15,"(4.8a)+(4.9) 桥接推出 M1/M2（主情形 r=Theta(m)）",INSUFFICIENT,"报告/球面常数_研究日志.md 阶段 9","可行 C>=1-o(1) 与所需 C<=80/243 矛盾"
-C16,"Class A 交叉数极线交点公式与四分解",PROVED,"代码/stage6_certificates.py","L=2,3,4 与逐边实现精确一致"
-C17,"M1/M2 作为改进上界的独立子路线",TARGET_EQUIVALENT_TO_BOUND,"报告/球面常数_研究日志.md 阶段 11.3","对偶恒等式 M1=>beta<=1.0772、M2=>beta<=0.8550，恰为目标上界"
-C18,"一般 Class A 序列 c_eff = alpha*(r/m)^2/(16 beta^3)",PROVED_STAGE_11,"报告/球面常数_研究日志.md 阶段 11.3","代数核对；阶段 10.7 公式仅 r=m 特例"
-C19,"EHP 球构造射影方向严格常数 0.5951888451",PROVED,"代码/ehp_asymptotic.py","本原格点计数 + Möbius 反演 + 积分"
-C20,"立方体射影方向严格常数 0.5886668703",PROVED,"报告/球面常数_研究日志.md 阶段 1C","统一本原格点误差引理封口"
-C21,"球面与射影归一化极限存在性",OPEN,"代码/sphere_upper_bound.py limit_existence","直接路线反例；无几何刚性证明"
-C22,"奇数维最优二阶项常数 c(d)",OPEN,"报告/四维及以上单位距离_深度研究报告.md §4.2","球面常数未定；d=5 另有自由半径"
-C23,"BK 强制 alpha>=(400/687)beta^3/rho^2 (rho=r/m)",PROVED_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.1; 代码/alpha_bk_barrier.py","有限式 (12.1) 精确有理数；L=16 下界 0.122183 < 实测 0.790789"
-C24,"近极值处 alpha<=1-eps 可证明（原路线 A.1）",REFUTED_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.2","beta->beta_max 时 BK 强制 alpha->1；EHP alpha L=20=0.8246 递增趋 1"
-C25,"若 rho=r/m<=1-c 则 beta<=beta_max*(1-c)^(2/3)",PROVED_CONDITIONAL_ON_RHO,"报告/球面常数_研究日志.md 阶段 12.3","alpha<=1 与 (12.2) 反解；EHP rho=1 不给出改进"
-C26,"排除联合极限 (beta->beta_max, alpha->1) 的联合稳定性",OPEN_STAGE_12,"报告/球面常数_研究日志.md 阶段 12.4","新的主瓶颈；EHP 仅证明 alpha->1 可实现（beta=0.595）"
-C27,"(10.1) 显式仿射参数 t_p(s)=(h·p)(a·b-|a|^2)/det(a,b)",PROVED_STAGE_13,"代码/affine_crossing_criterion.py","ball/cube L=4,6 与 drawing_crossing_count 逐对一致"
-C28,"任何 alpha 上界与 BK 的组合都不能把 beta 改进到 beta_max 以下",PROVED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.3","alpha>= (beta/beta_max)^3 与所需 alpha<=(B/beta_max)^3 在阈值处恰好相反"
-C29,"alpha≈1 推出点集近似 EHP 型",UNSUBSTANTIATED_STAGE_13,"报告/球面常数_研究日志.md 阶段 13.2","球/立方体/各向异性盒 alpha 均趋 1，beta 不同；需要 ST 锐常数稳定性"
-C30,"概率抽样 crossing lemma 常数通式 c=4A^3/(27B^2), 最优阈值 t*=3B/(2A)",PROVED_STAGE_14,"代码/crossing_constant_barrier.py","精确复现 BK 的 6.77 与 1/27.48；planar/BK 多组断言通过"
-C31,"improved crossing lemma 路线循环: beta<=0.6 需 c>=125/432=0.28935 超通用上界 1/8 与 0.09",PROVED_STAGE_14,"报告/球面常数_研究日志.md 阶段 14.3-14.4","c<=1/8 强制 beta>=0.794；共线结构不被 cr(G) 最小绘图继承"
-C32,"纯路径共线结构不足以给出任何正 crossing 常数 (森林反例)",PROVED_STAGE_14,"报告/球面常数_研究日志.md 阶段 14.2","r=5,k=20: m=100 E=95 K=10 但 cr(G)=0"
-C33,"f_{S^2} 即 Swanepoel(2009) §1.1 所述 f(m)，是奇数维 u_d(n) 精确值已知的唯一障碍",PROVED_STAGE_15,"报告/球面常数_研究日志.md 阶段 15.1；报告/从头审视_另辟蹊径_路线评审.md §1.1","pypdf 提取 Swanepoel 全文 55320 字符，§1.1 原文核对"
-C34,"奇数维归约 u_d(n)=t_p(n)+f(n/p)+O(n), p=(d-1)/2, d>=7 奇数",PROVED_STAGE_15,"代码/odd_dimension_reduction.py","verify_reduction_consistency() 通过；跨部分边数=Turan 数，圆内用 Lemma 7(a)"
-C35,"Erdos-Pach c_1(d) 的首个显式数值下界 c_1(d)>=2^(2/3)c_ball/p^(4/3)；d=5 得 0.3749454773",PROVED_STAGE_15,"代码/odd_dimension_reduction.py","second_order_constant() 与 n^(4/3) 标度比值收敛核验 (1.3023->1.0305)"
-C36,"d=5 的障碍是 g(m)=任意半径球面最大单位距离，半径自由（d>=7 强制 1/sqrt2）；项目缺口 OPEN_NOT_ATTACKED",PROVED_STAGE_15,"报告/球面常数_研究日志.md 阶段 15.4 与阶段 16","Swanepoel Theorem 21 中 d=5 时 r_1 自由、仅须 r_1^2+r_2^2=1；单位距离条件 x.y=r^2-1/2"
-C37,"阶段 3 承载 crossing lemma 的图 G 是射影极性线路径图（同极性线上相邻点连边），不是项目此前核对的正交图；G 含 C4 且不总是二分图",PROVED_STAGE_17,"代码/selfpolar_path_graph.py；报告/球面常数_研究日志.md 阶段 17.1","8 点显式 C4 见证 I=18 r=8 E=10 C4=2 非二分；6 点见证含 1 个三角形；随机点集含 C4 比例 0.000"
-C38,"阶段 14 的关闭理由存在范畴问题：普适 crossing 常数上界（1/8、8/(9pi^2)）约束所有图，不能用于类受限常数；c_B >= c_univ 故类常数可大于 1/8",PROVED_STAGE_17,"报告/球面常数_研究日志.md 阶段 17.2；报告/从头审视_另辟蹊径_路线评审.md §1.4/§4.1","CRSW 2018 arXiv:1811.08071 全文：PST-class、Thm5 二分图族 C_B>=16/289、Thm6 存在性、Question 3 开放；路线标签改为 CLOSED_QUANTITATIVELY / REOPENED_CATEGORICALLY"
-C39,"Toth 综述 midrange crossing constant 上界精确值 8/(9pi^2)=0.0900635...，出处 Pach-Toth 1997 + PRTT 2006 + CSSW 2020；综述中无 1/8；1/8 出自 Harary-Hill 1963 + Moon 1965",PROVED_STAGE_17,"报告/球面常数_研究日志.md 阶段 17.3；README 关键文献","WebFetch arXiv:2509.14074 全文版逐条核对；阶段 14 的 1/8 归属经复核正确"
-C40,"半径 r 的球面上三点两两互为单位距离要求 c=1-1/(2r^2)>=-1/2，故 r<1/sqrt(3) 时 u_r(m)<=floor(m/2)；d=5 自由半径只需关注 r in [1/sqrt(3),1]；除 r=1/sqrt(2) 外文献无任何半径的 Omega(m^(4/3)) 构造",PROVED_STAGE_17,"代码/sphere_radius_scan.py（gram_bound_floor）；报告/球面常数_研究日志.md 阶段 17.4","Gram 矩阵特征值 1-c,1-c,1+2c 半正定；Swanepoel-Valtr 2004 原文：任意直径 D>1 球面 u_D(n)>>n sqrt(log n)，已知最好上界 <<n^(4/3)；数值首轮 c=0 处优化器逐点复现 EHP 计数，其余半径边数约 m"
+C01,"d>=4 首项 f_d(n)=((p-1)/(2p))n^2+o(n^2), p=floor(d/2)",PROVED,报告/四维及以上单位距离_深度研究报告.md §1-2,Lenz 构造 + Erdős-Stone；文献核对
+C02,d=4 对所有 n>=5 的精确公式,PROVED,报告/四维及以上单位距离_深度研究报告.md §2.2,Brass 1997 + van Wamelen 2000
+C03,偶数 d>=6 精确公式且极值集为 Lenz 构型（大 n）,PROVED,报告/四维及以上单位距离_深度研究报告.md §2.2,Swanepoel arXiv:0707.0213（联网核对）
+C04,"奇数 d>=5 存在 c1,c2>0 使二阶项为 Theta(n^(4/3))",PROVED,报告/四维及以上单位距离_深度研究报告.md §2.3,Erdos-Pach 1990；erdosproblems 1085 核对
+C05,limsup_r f_RP2(r)/r^(4/3) <= (687/400)^(1/3)=1.1975645,PROVED,代码/sphere_upper_bound.py,"BK2024 crossing lemma + 极线路径图 + cr<=C(r,2)；有理区间证书"
+C06,liminf_m f_S2(m)/m^(4/3) >= 0.9448033988（对径倍增 EHP 球）,PROVED,代码/ehp_asymptotic.py; 数据/ehp_ball_results.json,精确整数计数 + 渐近积分
+C07,球面 limsup = 2^(2/3)*射影 limsup <= (687/100)^(1/3)=1.9010152,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §4 定理 C；代码/stage18_constants.py,半集平均引理（取 T 的 floor(b/2) 子集，a+floor(b/2)=floor(m/2)）；阶段 7 原证明的 D-T 交叉项确有 m^(1/6) 错误（阶段 11 正确指出），但数值在阶段 18 用新证明救回
+C08,球面 limsup <= (2^(2/3)+2)(687/400)^(1/3)=4.2961441642,SUPERSEDED_BY_STAGE_18,报告/球面常数_研究日志.md 阶段 11.2,阶段 11 弱上界；被阶段 18 的 (687/100)^(1/3)=1.9010152 取代
+C09,射影归一化极限存在推出球面归一化极限存在，且 c_S2=2^(2/3)c_RP2,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §5 推论 D.1；代码/stage18_constants.py,上界 limsup_S2 <= 2^(2/3) limsup_RP2（定理 B/C）；下界由对径倍增 f_S2(2r)>=4f_RP2(r)；两者夹出
+C10,超可加 + O(n^p) 上界推出归一化收敛,REFUTED,报告/球面常数_研究日志.md 阶段 5.3,显式整数反例 a_n=max_k floor(m_k^p)floor(n/m_k)
+C11,再加 O(n^(1/3)) 稳定增量推出归一化收敛,REFUTED,报告/球面常数_研究日志.md 阶段 6.2,缓慢振荡反例 n^(4/3)(2+0.01 sin log n)
+C12,Class A/B 路径图无 C4,REFUTED,代码/stage6_certificates.py,六方向最小反例 + 球 L=4 精确计数 1275
+C13,Class A 无有限禁子图/有限禁 minor，禁图路线关闭,PROVED,报告/球面常数_研究日志.md 阶段 8,任意有限图嵌入 + 高密度拼接定理
+C14,二分 C4-free 图 cr(B)>=16e^3/(243n^2),PROVED,代码/stage6_certificates.py,两侧非对称抽样 + 精确有理常数
+C15,(4.8a)+(4.9) 桥接推出 M1/M2（主情形 r=Theta(m)）,INSUFFICIENT,报告/球面常数_研究日志.md 阶段 9,可行 C>=1-o(1) 与所需 C<=80/243 矛盾
+C16,Class A 交叉数极线交点公式与四分解,PROVED,代码/stage6_certificates.py,"L=2,3,4 与逐边实现精确一致"
+C17,M1/M2 作为改进上界的独立子路线,TARGET_EQUIVALENT_TO_BOUND,报告/球面常数_研究日志.md 阶段 11.3,对偶恒等式 M1=>beta<=1.0772、M2=>beta<=0.8550，恰为目标上界
+C18,一般 Class A 序列 c_eff = alpha*(r/m)^2/(16 beta^3),PROVED_STAGE_11,报告/球面常数_研究日志.md 阶段 11.3,代数核对；阶段 10.7 公式仅 r=m 特例
+C19,EHP 球构造射影方向严格常数 0.5951888451,PROVED,代码/ehp_asymptotic.py,本原格点计数 + Möbius 反演 + 积分
+C20,立方体射影方向严格常数 0.5886668703,PROVED,报告/球面常数_研究日志.md 阶段 1C,统一本原格点误差引理封口
+C21,球面与射影归一化极限存在性,OPEN,代码/sphere_upper_bound.py limit_existence,直接路线反例；无几何刚性证明
+C22,奇数维最优二阶项常数 c(d),OPEN,报告/四维及以上单位距离_深度研究报告.md §4.2,球面常数未定；d=5 另有自由半径
+C23,BK 强制 alpha>=(400/687)beta^3/rho^2 (rho=r/m),PROVED_STAGE_12,报告/球面常数_研究日志.md 阶段 12.1; 代码/alpha_bk_barrier.py,有限式 (12.1) 精确有理数；L=16 下界 0.122183 < 实测 0.790789
+C24,近极值处 alpha<=1-eps 可证明（原路线 A.1）,REFUTED_STAGE_12,报告/球面常数_研究日志.md 阶段 12.2,beta->beta_max 时 BK 强制 alpha->1；EHP alpha L=20=0.8246 递增趋 1
+C25,若 rho=r/m<=1-c 则 beta<=beta_max*(1-c)^(2/3),PROVED_CONDITIONAL_ON_RHO,报告/球面常数_研究日志.md 阶段 12.3,alpha<=1 与 (12.2) 反解；EHP rho=1 不给出改进
+C26,"排除联合极限 (beta->beta_max, alpha->1) 的联合稳定性",OPEN_STAGE_12,报告/球面常数_研究日志.md 阶段 12.4,新的主瓶颈；EHP 仅证明 alpha->1 可实现（beta=0.595）
+C27,"(10.1) 显式仿射参数 t_p(s)=(h·p)(a·b-|a|^2)/det(a,b)",PROVED_STAGE_13,代码/affine_crossing_criterion.py,"ball/cube L=4,6 与 drawing_crossing_count 逐对一致"
+C28,任何 alpha 上界与 BK 的组合都不能把 beta 改进到 beta_max 以下,PROVED_STAGE_13,报告/球面常数_研究日志.md 阶段 13.3,alpha>= (beta/beta_max)^3 与所需 alpha<=(B/beta_max)^3 在阈值处恰好相反
+C29,alpha≈1 推出点集近似 EHP 型,UNSUBSTANTIATED_STAGE_13,报告/球面常数_研究日志.md 阶段 13.2,球/立方体/各向异性盒 alpha 均趋 1，beta 不同；需要 ST 锐常数稳定性
+C30,"概率抽样 crossing lemma 常数通式 c=4A^3/(27B^2), 最优阈值 t*=3B/(2A)",PROVED_STAGE_14,代码/crossing_constant_barrier.py,精确复现 BK 的 6.77 与 1/27.48；planar/BK 多组断言通过
+C31,improved crossing lemma 路线循环: beta<=0.6 需 c>=125/432=0.28935 超通用上界 1/8 与 0.09,PROVED_STAGE_14,报告/球面常数_研究日志.md 阶段 14.3-14.4,c<=1/8 强制 beta>=0.794；共线结构不被 cr(G) 最小绘图继承
+C32,纯路径共线结构不足以给出任何正 crossing 常数 (森林反例),PROVED_STAGE_14,报告/球面常数_研究日志.md 阶段 14.2,"r=5,k=20: m=100 E=95 K=10 但 cr(G)=0"
+C33,f_{S^2} 即 Swanepoel(2009) §1.1 所述 f(m)，是奇数维 u_d(n) 精确值已知的唯一障碍,PROVED_STAGE_15,报告/球面常数_研究日志.md 阶段 15.1；报告/从头审视_另辟蹊径_路线评审.md §1.1,pypdf 提取 Swanepoel 全文 55320 字符，§1.1 原文核对
+C34,"奇数维归约 u_d(n)=t_p(n)+f(n/p)+O(n), p=(d-1)/2, d>=7 奇数",PROVED_STAGE_15,代码/odd_dimension_reduction.py,verify_reduction_consistency() 通过；跨部分边数=Turan 数，圆内用 Lemma 7(a)
+C35,Erdos-Pach c_1(d) 的首个显式数值下界 c_1(d)>=2^(2/3)c_ball/p^(4/3)；d=5 得 0.3749454773,PROVED_STAGE_15,代码/odd_dimension_reduction.py,second_order_constant() 与 n^(4/3) 标度比值收敛核验 (1.3023->1.0305)
+C36,d=5 的障碍是 g(m)=任意半径球面最大单位距离，半径自由（d>=7 强制 1/sqrt2）；项目缺口 OPEN_NOT_ATTACKED,PROVED_STAGE_15,报告/球面常数_研究日志.md 阶段 15.4 与阶段 16,Swanepoel Theorem 21 中 d=5 时 r_1 自由、仅须 r_1^2+r_2^2=1；单位距离条件 x.y=r^2-1/2
+C37,阶段 3 承载 crossing lemma 的图 G 是射影极性线路径图（同极性线上相邻点连边），不是项目此前核对的正交图；G 含 C4 且不总是二分图,PROVED_STAGE_17,代码/selfpolar_path_graph.py；报告/球面常数_研究日志.md 阶段 17.1,8 点显式 C4 见证 I=18 r=8 E=10 C4=2 非二分；6 点见证含 1 个三角形；随机点集含 C4 比例 0.000
+C38,阶段 14 的关闭理由存在范畴问题：普适 crossing 常数上界（1/8、8/(9pi^2)）约束所有图，不能用于类受限常数；c_B >= c_univ 故类常数可大于 1/8,PROVED_STAGE_17,报告/球面常数_研究日志.md 阶段 17.2；报告/从头审视_另辟蹊径_路线评审.md §1.4/§4.1,CRSW 2018 arXiv:1811.08071 全文：PST-class、Thm5 二分图族 C_B>=16/289、Thm6 存在性、Question 3 开放；路线标签改为 CLOSED_QUANTITATIVELY / REOPENED_CATEGORICALLY
+C39,Toth 综述 midrange crossing constant 上界精确值 8/(9pi^2)=0.0900635...，出处 Pach-Toth 1997 + PRTT 2006 + CSSW 2020；综述中无 1/8；1/8 出自 Harary-Hill 1963 + Moon 1965,PROVED_STAGE_17,报告/球面常数_研究日志.md 阶段 17.3；README 关键文献,WebFetch arXiv:2509.14074 全文版逐条核对；阶段 14 的 1/8 归属经复核正确
+C40,"半径 r 的球面上三点两两互为单位距离要求 c=1-1/(2r^2)>=-1/2，故 r<1/sqrt(3) 时 u_r(m)<=floor(m/2)；d=5 自由半径只需关注 r in [1/sqrt(3),1]；除 r=1/sqrt(2) 外文献无任何半径的 Omega(m^(4/3)) 构造",PROVED_STAGE_17,代码/sphere_radius_scan.py（gram_bound_floor）；报告/球面常数_研究日志.md 阶段 17.4,"Gram 矩阵特征值 1-c,1-c,1+2c 半正定；Swanepoel-Valtr 2004 原文：任意直径 D>1 球面 u_D(n)>>n sqrt(log n)，已知最好上界 <<n^(4/3)；数值首轮 c=0 处优化器逐点复现 EHP 计数，其余半径边数约 m"
+C41,球面点集的多重度分解 u(S)=4A+2B+C（D-D/D-T/T-T 正交对数）,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §2 定理 A；代码/stage18_constants.py,逐方向计数；整数方向集上逐项核验恒等式
+C42,半集平均引理：A+(u/b)B+theta*C <= F(floor(m/2))，u=floor(b/2)，theta=u(u-1)/(b(b-1))；且 u(S)=4[...]+(2-4u/b)B+(1-4theta)C,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §3 定理 B；代码/stage18_constants.py,对 T 的均匀随机 u-子集取期望；关键恒等式 a+floor(b/2)=floor(m/2)；theta<=1/4
+C43,limsup_m f_S2(m)/m^(4/3) = 2^(2/3) limsup_r f_RP2(r)/r^(4/3),PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §5 定理 D；代码/stage18_constants.py,上界由半集平均；下界由对径倍增 f_S2(2r)>=4f_RP2(r)
+C44,奇数维最优分拆：m*=n/p+(4(p-1)c/(3p))(n/p)^(1/3)+O(1)，且 u_d(n)>=t_p(n)+c_S2 n^(4/3)/p^(4/3)-O(n^(2/3)),PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §6 定理 E；代码/stage18_constants.py,跨部分边数 S(m)=t_p(n)-(p/(2(p-1)))(m-n/p)^2；对 m 二次极值；数值核验 m^*-n/p 的 n^(1/3) 标度与常数
+C45,c2(d) <= (687/100)^(1/3)/p^(4/3) 的显式表（d<=15）,PROVED_STAGE_18_CONDITIONAL_ON_STABILITY,报告/阶段18_常数清账_证明与边界.md §7 定理 F.2；代码/stage18_constants.py,球面 limsup 上界 (687/100)^(1/3) 代入归约；c2 依赖 Swanepoel 稳定性（非有效）
+C46,球面有限界 f_S2(m) <= 4m^(4/3)+O(1)（通用）与 2^(5/3)m^(4/3)+o（渐近）,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §7 定理 F.3；代码/stage18_constants.py,LP 界 u<=2F(r)+2F(a) 与半集平均；旧界 8m^(4/3)
+C47,阶段 3 的图属 midrange（E=Theta(m^(4/3))），相关普适 crossing 天花板是 8/(9pi^2)=0.0901 而非 dense 的 1/8,PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §8 命题 G；代码/stage18_constants.py,E=2u-r=Theta(m^(4/3))；Toth 综述 midrange 常数区间 1/27.48<=c<=8/(9pi^2)
+C48,"d=5 的 Gram/秩层级：r<1/sqrt3 时单位距离图是匹配；k>=3 的 PSD 阈值被 R^3 秩约束吸收；可行半径区间 [1/sqrt3,1]",PROVED_STAGE_18,报告/阶段18_常数清账_证明与边界.md §9 命题 H；代码/stage18_constants.py,Gram=(1-c)I+cJ 特征值 1-c(重 k 次)、1+kc；rank<=3
