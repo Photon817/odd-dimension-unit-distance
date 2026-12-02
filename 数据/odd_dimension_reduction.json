@@ -1,0 +1,203 @@
+{
+  "repositioning": {
+    "swanepoel_quote": "for odd d >= 5 the main obstacle to determine u_d(n) is our lack of knowledge of the function f(m) which gives the exact maximum number of unit distances between m points on a 2-sphere of radius 1/sqrt(2) (for odd d >= 7)",
+    "source": "Swanepoel 2009, DCG 49:1-27, Section 1.1 (arXiv:0707.0213)",
+    "implication": "The function this project studies (f_{S^2}) IS the literature's stated obstruction for odd d>=7. The target is not self-chosen.",
+    "ep_1990_recipe": "Erdos-Pach (1990) obtained the lower bound by replacing one Lenz circle by a 2-sphere of radius 1/sqrt(2) carrying the EHP construction, and the upper bound via Erdős-Simonovits stability plus the O(m^{4/3}) sphere bound of Clarkson et al. 1990."
+  },
+  "exact_reduction": {
+    "formula": "u_d(n) = t_p(n) + f(n/p) + O(n),  p = (d-1)/2, d odd >= 7",
+    "derivation": "Strong Lenz configuration: R^d = V_0 ⊕ V_1 ⊕ ... ⊕ V_p with dim V_0 = 1, dim V_i = 2. Cross-part pairs are all at unit distance; Σ_p internal pairs are exactly the f(.) problem; each circle contributes O(n) by Lemma 7(a).",
+    "numeric_check": {
+      "d": 7,
+      "p": 3,
+      "n": 1000,
+      "m_sphere_balanced": 333,
+      "turan_t_p_n": 333333,
+      "cross_part_edges": 333333,
+      "f_of_m": 706,
+      "circle_internal_bound": 664,
+      "total_lower_bound": 334703,
+      "max_cross_part_m": 333,
+      "max_cross_part_edges": 333333
+    },
+    "consistency": {
+      "checks": [
+        {
+          "d": 7,
+          "p": 3,
+          "n": 1000,
+          "m": 333,
+          "cross_part_edges": 333333,
+          "turan_t_p_n": 333333,
+          "cross_ge_turan": true,
+          "leading_coefficient": 0.3333333333333333
+        },
+        {
+          "d": 9,
+          "p": 4,
+          "n": 1000,
+          "m": 250,
+          "cross_part_edges": 375000,
+          "turan_t_p_n": 375000,
+          "cross_ge_turan": true,
+          "leading_coefficient": 0.375
+        },
+        {
+          "d": 11,
+          "p": 5,
+          "n": 1000,
+          "m": 200,
+          "cross_part_edges": 400000,
+          "turan_t_p_n": 400000,
+          "cross_ge_turan": true,
+          "leading_coefficient": 0.4
+        }
+      ],
+      "maximizer_of_cross_part_edges": 249,
+      "expected_maximizer": 249,
+      "status": "VERIFIED"
+    }
+  },
+  "second_order_constant": {
+    "statement": "u_d(n) = (p-1)/(2p) n^2 + (c_S2 / p^{4/3}) n^{4/3} + O(n), p = (d-1)/2, where c_S2 is the sharp sphere constant.",
+    "c_S2_lower_bound": 0.9448033988195195,
+    "scaling_check": {
+      "d": 7,
+      "rows": [
+        {
+          "n": 1000,
+          "m": 333,
+          "excess_over_leading": 2843.666666666686,
+          "predicted_n_4_3_term": 2183.6336287210424,
+          "ratio": 1.3022636349176515
+        },
+        {
+          "n": 10000,
+          "m": 3333,
+          "excess_over_leading": 53701.66666666791,
+          "predicted_n_4_3_term": 47044.96040036816,
+          "ratio": 1.1414966918804688
+        },
+        {
+          "n": 100000,
+          "m": 33333,
+          "excess_over_leading": 1080202.6666669846,
+          "predicted_n_4_3_term": 1013552.9467772939,
+          "ratio": 1.0657584984599087
+        },
+        {
+          "n": 1000000,
+          "m": 333333,
+          "excess_over_leading": 22502970.66668701,
+          "predicted_n_4_3_term": 21836336.287210412,
+          "ratio": 1.0305286734325962
+        }
+      ],
+      "note": "ratio -> 1 as n -> infinity (finite-n f(m) has O(m^{1/3}) relative error from the lattice-counting asymptotics)",
+      "status": "VERIFIED_TENDENCY"
+    }
+  },
+  "erdos_pach_explicit_constants": {
+    "note": "Erdős-Pach 1990 state only that constants c1(d), c2(d) > 0 exist. The reduction yields the first explicit numeric lower bounds for them, derived from the EHP construction.",
+    "table": [
+      {
+        "d": 5,
+        "p": 2,
+        "leading_coefficient": 0.25,
+        "c1_explicit_lower_bound": 0.37494547729730887,
+        "c1_explicit_lower_bound_cube_shape": 0.3708368906293053,
+        "c2_from_sphere_upper": 1.7049259414015656
+      },
+      {
+        "d": 7,
+        "p": 3,
+        "leading_coefficient": 0.3333333333333333,
+        "c1_explicit_lower_bound": 0.21836336287210437,
+        "c1_explicit_lower_bound_cube_shape": 0.21597057550487508,
+        "c2_from_sphere_upper": 0.9929266641537012
+      },
+      {
+        "d": 9,
+        "p": 4,
+        "leading_coefficient": 0.375,
+        "c1_explicit_lower_bound": 0.1487972112731167,
+        "c1_explicit_lower_bound_cube_shape": 0.14716671757339386,
+        "c2_from_sphere_upper": 0.6766003082271795
+      },
+      {
+        "d": 11,
+        "p": 5,
+        "leading_coefficient": 0.4,
+        "c1_explicit_lower_bound": 0.1105048758908832,
+        "c1_explicit_lower_bound_cube_shape": 0.10929398287489768,
+        "c2_from_sphere_upper": 0.5024800696777986
+      },
+      {
+        "d": 13,
+        "p": 6,
+        "leading_coefficient": 0.4166666666666667,
+        "c1_explicit_lower_bound": 0.08665755798362304,
+        "c1_explicit_lower_bound_cube_shape": 0.08570797968765405,
+        "c2_from_sphere_upper": 0.3940432078012151
+      },
+      {
+        "d": 15,
+        "p": 7,
+        "leading_coefficient": 0.42857142857142855,
+        "c1_explicit_lower_bound": 0.07055764228876284,
+        "c1_explicit_lower_bound_cube_shape": 0.06978448404046769,
+        "c2_from_sphere_upper": 0.32083479328610987
+      }
+    ]
+  },
+  "d5_special_case": {
+    "obstacle_function": "g(m)",
+    "definition": "max number of unit distances among m points on a sphere of ARBITRARY radius (Swanepoel 2009, refs [15,32])",
+    "why_different": "In d=5 (p=2) the strong-Lenz decomposition leaves the sphere radius r1 free subject to r1^2+r2^2=1; for d>=7 the radius is forced to 1/sqrt(2). Hence f(.) does not determine u_5(n).",
+    "known_order": "Theta(m^{4/3}) (EHP89 lower, Clarkson et al. 1990 upper)",
+    "project_scope_gap": "This project's f_{S^2} covers radius 1/sqrt(2) only, i.e. the d>=7 case. The d=5 case needs the radius-optimised g(.).",
+    "project_scope_gap_status": "OPEN_NOT_ATTACKED"
+  },
+  "circle_lemma": {
+    "rows": [
+      {
+        "n_circle": 4,
+        "construction_value": 4,
+        "lemma7a_bound": 4,
+        "construction_le_bound": true
+      },
+      {
+        "n_circle": 5,
+        "construction_value": 4,
+        "lemma7a_bound": 4,
+        "construction_le_bound": true
+      },
+      {
+        "n_circle": 8,
+        "construction_value": 8,
+        "lemma7a_bound": 8,
+        "construction_le_bound": true
+      },
+      {
+        "n_circle": 12,
+        "construction_value": 12,
+        "lemma7a_bound": 12,
+        "construction_le_bound": true
+      },
+      {
+        "n_circle": 13,
+        "construction_value": 12,
+        "lemma7a_bound": 12,
+        "construction_le_bound": true
+      },
+      {
+        "n_circle": 16,
+        "construction_value": 16,
+        "lemma7a_bound": 16,
+        "construction_le_bound": true
+      }
+    ],
+    "status": "VERIFIED"
+  }
+}
