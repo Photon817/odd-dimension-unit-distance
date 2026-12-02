@@ -420,6 +420,52 @@ def crossing_landscape():
 
 
 # ---------------------------------------------------------------------------
+# 【J2】类受限 crossing 常数的窗口（阶段 18 新增的定量刻画）
+# ---------------------------------------------------------------------------
+
+def class_constant_window():
+    r"""
+    C_B := 射影极性线路径图族的类受限 midrange crossing 常数（cr(G)·n^2/e^3 的 liminf）。
+
+    已知：
+      下界  25/687 = 0.03639...（BK 2024，普适）
+      上界  c_eff^inf = 1/(16 β_EHP^3)，β_EHP = c_ball = 0.5951888451...
+            因为 EHP 构图自身的绘图给出 cr <= cr_draw，故 cr·n^2/e^3 <= c_eff^inf。
+    目标：β <= 0.6 需要 C_B >= 125/432 = 0.289352...，即 c_eff^inf 的 97.61%。
+
+    含义：类常数路线**不是**"与天花板差 5–8 倍"，而是"只差 EHP 绘图的渐近最优性"：
+    要证 β <= 0.5951888451（即 EHP 最优），需要的 C_B 恰好等于 1/(16β_EHP^3)，
+    也就是要求 EHP 的极性线路径图绘图在 crossing 意义下渐近最优。
+    """
+    ball = ball_constant_interval()
+    # c_eff^inf = 1/(16 β^3)，用区间
+    cube_lo = ball[0] ** 3
+    cube_hi = ball[1] ** 3
+    ceff_hi = 1 / (16 * cube_lo)
+    ceff_lo = 1 / (16 * cube_hi)
+    target = 125 / 432
+    return {
+        "definition": "C_B = liminf cr(G) n^2 / e^3 over the polarity-path-graph family",
+        "lower_bound": 25 / 687,
+        "lower_bound_exact": "25/687",
+        "upper_bound": float(ceff_hi),
+        "upper_bound_interval": [str(ceff_lo), str(ceff_hi)],
+        "upper_bound_exact": "1/(16*beta_EHP^3)",
+        "beta_EHP": float(ball[0]),
+        "target_for_beta_le_0.6": target,
+        "target_over_upper": float(target / ceff_hi),
+        "window": [25 / 687, float(ceff_hi)],
+        "equivalence_note": (
+            "beta<=B follows from C_B>=1/(16B^3). For B=beta_EHP the needed constant is "
+            "exactly 1/(16*beta_EHP^3), i.e. EHP's own drawing ratio: proving EHP optimality "
+            "via this route is equivalent to proving the EHP polarity-path drawing is "
+            "asymptotically crossing-optimal."
+        ),
+        "status": "OPEN; the target is 2.4% below the EHP drawing ratio, so the route is tight",
+    }
+
+
+# ---------------------------------------------------------------------------
 # 【K】d=5 Gram / 秩结构
 # ---------------------------------------------------------------------------
 
@@ -484,6 +530,7 @@ def build_report():
         "H_erdos_pach": erdos_pach_table(),
         "I_finite_bound": finite_sphere_bound(),
         "J_crossing": crossing_landscape(),
+        "J2_class_window": class_constant_window(),
         "K_d5_gram": gram_rank_structure(),
         "L_limit_boundary": limit_existence_tool_boundary(),
     }
@@ -562,6 +609,15 @@ def main():
     for r in rep["J_crossing"]["rows"]:
         print(f"  {r['name']:40s} c={r['c']:.6f}  [{r['range']}]")
     print(f"  注: {rep['J_crossing']['note']}")
+
+    print("\n【J2】类受限 crossing 常数的窗口")
+    print("-" * 78)
+    w = rep["J2_class_window"]
+    print(f"  C_B ∈ [{w['lower_bound']:.6f}, {w['upper_bound']:.6f}]  "
+          f"（下界 25/687；上界 = EHP 自身绘图 1/(16β_EHP^3)）")
+    print(f"  目标 β≤0.6 需 C_B ≥ {w['target_for_beta_le_0.6']:.6f} = 上界的 "
+          f"{100*w['target_over_upper']:.2f}%")
+    print(f"  {w['status']}")
 
     print("\n【K】d=5 Gram/秩结构")
     print("-" * 78)
